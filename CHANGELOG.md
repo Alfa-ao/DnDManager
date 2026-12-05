@@ -4,6 +4,54 @@
 
 
 
+## [v1.5.0](https://github.com/Alfa-ao/DnDManager/releases/tag/v1.5.0)
+
+### Added
+
+- Добавлена интеграция с WidgetCore через `_RegisterTWidgetMethods`. Методы `Register`, `Unregister`, `SetEnabled`, `UpdateSavedPlacement` доступны напрямую у виджетов TWidget.
+
+    ```lua
+    function DnDManager:_RegisterTWidgetMethods()
+        local twidgetManager = self
+        
+        RegisterWidgetcoreExternalLib( {
+            -- WidgetSafe:Register( options, resizeHandles )
+            Register = function( wtMovable, options, resizeHandles )
+                return twidgetManager:_RegisterInternal( wtMovable, options, resizeHandles )
+            end,
+            
+            -- WidgetSafe:Unregister()
+            Unregister = function( wt )
+                return twidgetManager:_UnregisterInternal( wt )
+            end,
+            
+            -- WidgetSafe:SetEnabled( boolean )
+            SetEnabled = function( wt, isEnabled )
+                return twidgetManager:_SetEnabledInternal( wt, isEnabled )
+            end,
+            
+            -- WidgetSafe:UpdateSavedPlacement( WidgetSafe|nil )
+            UpdateSavedPlacement = function( wt, wtWidget )
+                if wtWidget ~= nil then
+                    return twidgetManager:UpdateSavedPlacement( wtWidget )
+                end
+                
+                return twidgetManager:_UpdateSavedPlacementInternal( wt )
+            end,
+        } )
+    end
+    ```
+
+- Добавлены внутренние методы без валидации виджета: `_RegisterInternal`, `_UnregisterInternal`, `_SetEnabledInternal`, `_UpdateSavedPlacementInternal`.
+
+### Changed
+
+- `DnDManager:Init()` теперь возвращает `self`.
+    - Повторный вызов `Init` игнорируется.
+- Проверка наличия TWidget вынесена в локальный флаг `ENABLE_TWIDGET` по `mainForm` вместо `rawget( _G, "IsTWidget" )`.
+
+
+
 ## [v1.4.3.133](https://github.com/Alfa-ao/DnDManager/releases/tag/v1.4.3.133)
 
 - Рефакторинг `DnDManager:OnPosConverterChanged()`.
