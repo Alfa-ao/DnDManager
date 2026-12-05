@@ -15,7 +15,7 @@ DnDManager.lua - Менеджер Drag&Drop и Resize для виджетов.
 ]]
 --------------------------------------------------------------------------------
 -- Если появился тип TWidget
-local ENABLE_TWIDGET = type( mainForm ) == "table"
+local ENABLE_TWIDGET = type( rawget( _G, "IsTWidget" ) ) == "function"
 --------------------------------------------------------------------------------
 local _assert = assert
 local assert = function( is, fmt, ... )
