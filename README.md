@@ -13,18 +13,24 @@ require Alfa-ao/DnDManager
 ## Пример кода
 
 ```lua
-local dndManager = DnDManager()
+DnDManager:Init() -- Обязательно
 
-dndManager:Init()
+DnDManager:Register( wtPanel, { saveToConfig = true } )
 
-dndManager:Register( wtPanel, { saveToConfig = true } )
-
-dndManager:Register( wtPanel2, { 
+DnDManager:Register( wtPanel2, { 
     wtReacting = wtHeader,
     saveToConfig = true, 
     cursor = "drag" 
 } )
+
+-- CoreScripts TWidget
+mainForm.wtTextContainer:Register { saveToConfig = true }
+
 ```
+
+## Список изменений
+
+Лог изменений **[тык](https://github.com/Alfa-ao/DnDManager/blob/main/CHANGELOG.md)**
 
 ---
 
