@@ -13,7 +13,7 @@ require Alfa-ao/DnDManager
 ## Пример кода
 
 ```lua
-DnDManager:Init() -- Обязательно
+DnDManager:Init() -- Необязательно, если параметры не передаются.
 
 DnDManager:Register( wtPanel, { saveToConfig = true } )
 
