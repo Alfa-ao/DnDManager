@@ -1,4 +1,5 @@
 {
+    "version": "v2",
     "name": "DnDManager",
     "type": "Library",
     "execute": {
@@ -6,11 +7,11 @@
             "src/DnDManager.lua"
         ]
     },
-    "files": {
+    "ScriptFileRefs": {
         "/Mods/SampleCommon/CoreScripts/ClassesImplementation.lua": 100,
         "/Mods/SampleCommon/CoreScripts/AddonBaseUserMods.lua": 100,
         "/Mods/SampleCommon/CoreScripts/AddonBase.lua": 100,
         "/Mods/SampleCommon/CoreScripts/AdvancedHandlersUserMods.lua": 100,
-		"src/DnDManager.lua": 20
+        "src/DnDManager.lua": 20
     }
 }
